@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head('Імпорт та експорт')}"></head>
+<body>
+<div class="site-frame">
+    <header th:replace="~{layout/fragments :: header}"></header>
+    <div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+    <main class="page-main container py-4 py-lg-5">
+        <section class="section-title">
+            <div>
+                <div class="section-kicker">Файли</div>
+                <h1 class="display-6 mb-2">Імпорт та експорт товарів</h1>
+                <p class="section-copy mb-0">Завантаження товарів із CSV та вивантаження поточного каталогу.</p>
+            </div>
+            <a th:href="@{/import-export/export}" class="btn btn-primary">Експортувати CSV</a>
+        </section>
+
+        <section class="form-shell mb-4">
+            <article class="content-card form-panel">
+                <div class="section-kicker">Імпорт</div>
+                <h2 class="h3 mb-3">Завантаження CSV</h2>
+                <form th:action="@{/import-export/import}" method="post" enctype="multipart/form-data" class="row g-4">
+                    <div class="col-12">
+                        <label for="file" class="form-label">Файл</label>
+                        <input id="file" name="file" type="file" accept=".csv" class="form-control">
+                    </div>
+                    <div class="col-12 d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-primary">Імпортувати</button>
+                        <a th:href="@{/import-export/export}" class="btn btn-outline-secondary">Завантажити шаблон даних</a>
+                    </div>
+                </form>
+            </article>
+
+            <aside class="content-card aside-panel">
+                <div class="section-kicker">Формат CSV</div>
+                <h2 class="h4 mb-3">Структура файлу</h2>
+                <ul class="mb-3">
+                    <li><code>name</code></li>
+                    <li><code>code</code></li>
+                    <li><code>category</code></li>
+                    <li><code>description</code></li>
+                    <li><code>price</code></li>
+                    <li><code>components</code></li>
+                    <li><code>imagePath</code></li>
+                </ul>
+                <p class="text-secondary mb-0">Назви компонентів у полі <code>components</code> розділяються символом <code>|</code>.</p>
+            </aside>
+        </section>
+
+        <section class="content-card p-4 p-lg-5">
+            <div class="section-title">
+                <div>
+                    <div class="section-kicker">Журнал</div>
+                    <h2 class="h3 mb-2">Останні операції</h2>
+                    <p class="section-copy mb-0">Історія імпорту та експорту з фіксацією користувача, файлу та результату.</p>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(logs)}" class="empty-state px-0">
+                Операції відсутні.
+            </div>
+
+            <div th:unless="${#lists.isEmpty(logs)}" class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Операція</th>
+                        <th>Файл</th>
+                        <th>Користувач</th>
+                        <th>Статус</th>
+                        <th>Деталі</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="log : ${logs}">
+                        <td th:text="${#temporals.format(log.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+                        <td th:text="${log.operationType}"></td>
+                        <td th:text="${log.fileName}"></td>
+                        <td th:text="${log.performedBy != null ? log.performedBy.username : '-'}"></td>
+                        <td>
+                            <span class="soft-badge" th:if="${log.status.name() == 'SUCCESS'}" th:text="${log.status}"></span>
+                            <span class="soft-badge muted-badge" th:unless="${log.status.name() == 'SUCCESS'}" th:text="${log.status}"></span>
+                        </td>
+                        <td th:text="${log.details}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

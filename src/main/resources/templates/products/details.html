@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/fragments :: head('Картка товару')}"></head>
+<body>
+<div class="site-frame">
+    <header th:replace="~{layout/fragments :: header}"></header>
+    <div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+    <main class="page-main container py-4 py-lg-5">
+        <section class="section-title">
+            <div>
+                <div class="section-kicker">Картка</div>
+                <h1 class="display-6 mb-2" th:text="${product.name}"></h1>
+                <p class="section-copy mb-0">Код: <span th:text="${product.code}"></span></p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a th:href="@{/products}" class="btn btn-outline-secondary">Назад</a>
+                <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/products/{id}/edit(id=${product.id})}" class="btn btn-primary">Редагувати</a>
+            </div>
+        </section>
+
+        <section class="detail-grid">
+            <article class="content-card detail-hero">
+                <div class="section-kicker">Візуалізація</div>
+                <div th:if="${#lists.isEmpty(product.images)}" class="empty-state px-0">Зображення відсутнє.</div>
+                <div th:unless="${#lists.isEmpty(product.images)}">
+                    <img th:src="${product.primaryImage.storagePath}" alt="Зображення товару" class="image-preview mb-3">
+                    <div class="text-secondary small" th:text="${product.primaryImage.storagePath}"></div>
+                </div>
+            </article>
+
+            <article class="content-card detail-panel">
+                <div class="section-kicker">Параметри</div>
+                <div class="detail-list">
+                    <div class="detail-row">
+                        <div class="detail-label">Назва</div>
+                        <div th:text="${product.name}"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Код</div>
+                        <div th:text="${product.code}"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Категорія</div>
+                        <div th:text="${product.category.name}"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Ціна</div>
+                        <div th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')}"></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Опис</div>
+                        <div th:text="${product.description ?: 'Опис відсутній.'}"></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-card p-4 p-lg-5 mt-4">
+            <div class="section-kicker">Склад</div>
+            <h2 class="h3 mb-3">Компоненти товару</h2>
+            <div th:if="${#lists.isEmpty(product.productComponents)}" class="empty-state px-0">Компоненти відсутні.</div>
+            <div th:unless="${#lists.isEmpty(product.productComponents)}" class="component-board">
+                <article th:each="productComponent : ${product.productComponents}" class="component-tile">
+                    <div class="fw-semibold mb-2" th:text="${productComponent.component.name}"></div>
+                    <div class="text-secondary small mb-3" th:text="${productComponent.component.description ?: 'Опис відсутній.'}"></div>
+                    <span class="soft-badge">Кількість: <span class="ms-1" th:text="${#numbers.formatDecimal(productComponent.quantity, 1, 'COMMA', 0, 'POINT')}"></span></span>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

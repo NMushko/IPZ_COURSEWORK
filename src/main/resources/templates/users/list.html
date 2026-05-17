@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head('Користувачі')}"></head>
+<body>
+<div class="site-frame">
+    <header th:replace="~{layout/fragments :: header}"></header>
+    <div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+    <main class="page-main container py-4 py-lg-5">
+        <section class="section-title">
+            <div>
+                <div class="section-kicker">Адміністрування</div>
+                <h1 class="display-6 mb-2">Користувачі системи</h1>
+                <p class="section-copy mb-0">Облікові записи та ролі доступу в окремих картках.</p>
+            </div>
+            <a th:href="@{/users/new}" class="btn btn-primary">Додати користувача</a>
+        </section>
+
+        <section th:if="${#lists.isEmpty(users)}" class="content-card empty-state">
+            Записи відсутні.
+        </section>
+
+        <section th:unless="${#lists.isEmpty(users)}" class="record-grid">
+            <article th:each="userAccount : ${users}" class="content-card record-card">
+                <div class="record-card-header">
+                    <div>
+                        <div class="section-kicker mb-2">Користувач</div>
+                        <h2 class="h4 mb-1" th:text="${userAccount.fullName}"></h2>
+                        <div class="text-secondary small" th:text="${userAccount.username}"></div>
+                    </div>
+                    <span th:if="${userAccount.enabled}" class="pill">Активний</span>
+                    <span th:unless="${userAccount.enabled}" class="pill">Заблокований</span>
+                </div>
+                <div class="component-cloud">
+                    <span th:each="role : ${userAccount.roles}" class="soft-badge" th:text="${role.name}"></span>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head('Доступ заборонено')}"></head>
+<body>
+<main class="page-shell d-flex align-items-center justify-content-center px-3">
+    <section class="content-card p-5 text-center" style="max-width: 520px;">
+        <h1 class="display-5 mb-3">403</h1>
+        <p class="text-secondary mb-4">Доступ до розділу заборонено.</p>
+        <a th:href="@{/dashboard}" class="btn btn-primary">Повернутися</a>
+    </section>
+</main>
+</body>
+</html>

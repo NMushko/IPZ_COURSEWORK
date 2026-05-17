@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head('Компоненти')}"></head>
+<body>
+<div class="site-frame">
+    <header th:replace="~{layout/fragments :: header}"></header>
+    <div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+    <main class="page-main container py-4 py-lg-5">
+        <section class="section-title">
+            <div>
+                <div class="section-kicker">Складові</div>
+                <h1 class="display-6 mb-2">Компоненти</h1>
+                <p class="section-copy mb-0">Повторно використовувані елементи, оформлені окремими записами.</p>
+            </div>
+            <a th:href="@{/components/new}" class="btn btn-primary">Додати компонент</a>
+        </section>
+
+        <section th:if="${#lists.isEmpty(components)}" class="content-card empty-state">
+            Записи відсутні.
+        </section>
+
+        <section th:unless="${#lists.isEmpty(components)}" class="record-grid">
+            <article th:each="component : ${components}" class="content-card record-card">
+                <div class="record-card-header">
+                    <div>
+                        <div class="section-kicker mb-2">Компонент</div>
+                        <h2 class="h4 mb-0" th:text="${component.name}"></h2>
+                    </div>
+                    <span class="pill">Матеріал</span>
+                </div>
+                <p class="record-description mb-3" th:text="${component.description ?: 'Опис відсутній.'}"></p>
+                <div class="card-actions">
+                    <a th:href="@{/components/{id}/edit(id=${component.id})}" class="btn btn-outline-primary btn-sm">Редагувати</a>
+                    <form th:action="@{/components/{id}/delete(id=${component.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Видалити</button>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

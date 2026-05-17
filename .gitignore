@@ -1,0 +1,64 @@
+# Maven / build
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Maven wrapper
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Kotlin
+.kotlin
+
+# Runtime data
+data/*.db
+data/*.db-*
+!data/samples/
+!data/samples/*.csv
+
+# Uploaded files
+uploads/products/*
+!uploads/products/.gitkeep
+
+# Logs and temporary files
+*.log
+*.out
+*.err
+hs_err_pid*
+replay_pid*
+variants_tmp.pdf
+
+# Local environment
+.env
+.env.*

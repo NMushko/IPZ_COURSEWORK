@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head('Додавання користувача')}"></head>
+<body>
+<header th:replace="~{layout/fragments :: header}"></header>
+<div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Додавання користувача</h1>
+        <a th:href="@{/users}" class="btn btn-outline-secondary">Назад</a>
+    </div>
+
+    <section class="content-card p-4">
+        <form th:object="${userForm}" th:action="@{/users/create}" method="post" class="row g-4">
+            <div th:if="${#fields.hasGlobalErrors()}" class="col-12 alert alert-danger">
+                <div th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+            </div>
+            <div class="col-md-6">
+                <label for="username" class="form-label">Логін</label>
+                <input id="username" type="text" th:field="*{username}" class="form-control" th:classappend="${#fields.hasErrors('username')} ? ' is-invalid'">
+                <div class="invalid-feedback" th:errors="*{username}"></div>
+            </div>
+            <div class="col-md-6">
+                <label for="password" class="form-label">Пароль</label>
+                <input id="password" type="password" th:field="*{password}" class="form-control" th:classappend="${#fields.hasErrors('password')} ? ' is-invalid'">
+                <div class="invalid-feedback" th:errors="*{password}"></div>
+            </div>
+            <div class="col-md-6">
+                <label for="fullName" class="form-label">ПІБ</label>
+                <input id="fullName" type="text" th:field="*{fullName}" class="form-control" th:classappend="${#fields.hasErrors('fullName')} ? ' is-invalid'">
+                <div class="invalid-feedback" th:errors="*{fullName}"></div>
+            </div>
+            <div class="col-md-6">
+                <label for="roleName" class="form-label">Роль</label>
+                <select id="roleName" th:field="*{roleName}" class="form-select" th:classappend="${#fields.hasErrors('roleName')} ? ' is-invalid'">
+                    <option value="">Оберіть роль</option>
+                    <option th:each="role : ${roles}" th:value="${role}" th:text="${role}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{roleName}"></div>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <a th:href="@{/users}" class="btn btn-outline-secondary">Скасувати</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

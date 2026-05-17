@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/fragments :: head('Товари')}"></head>
+<body>
+<div class="site-frame">
+    <header th:replace="~{layout/fragments :: header}"></header>
+    <div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+    <main class="page-main container py-4 py-lg-5">
+        <section class="section-title">
+            <div>
+                <div class="section-kicker">Каталог</div>
+                <h1 class="display-6 mb-2">Товари складу</h1>
+                <p class="section-copy mb-0">Пошук, фільтрація та перегляд карток товарів у більш візуальному форматі.</p>
+            </div>
+            <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/products/new}" class="btn btn-primary">Додати товар</a>
+        </section>
+
+        <section class="filter-shell mb-4">
+            <article class="content-card filter-panel">
+                <form method="get" th:action="@{/products}" class="filter-grid">
+                    <div>
+                        <label for="query" class="form-label">Пошук</label>
+                        <input id="query" type="text" name="query" class="form-control" th:value="${query}">
+                    </div>
+                    <div>
+                        <label for="categoryId" class="form-label">Категорія</label>
+                        <select id="categoryId" name="categoryId" class="form-select">
+                            <option value="">Усі категорії</option>
+                            <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}" th:selected="${categoryId != null && categoryId.equals(category.id)}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="componentId" class="form-label">Компонент</label>
+                        <select id="componentId" name="componentId" class="form-select">
+                            <option value="">Усі компоненти</option>
+                            <option th:each="component : ${components}" th:value="${component.id}" th:text="${component.name}" th:selected="${componentId != null && componentId.equals(component.id)}"></option>
+                        </select>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Знайти</button>
+                    </div>
+                </form>
+            </article>
+
+            <aside class="content-card filter-summary">
+                <div>
+                    <div class="section-kicker">Результат</div>
+                    <h2 class="h4 mb-2">Поточна вибірка</h2>
+                    <p class="section-copy mb-0">Показано записи з урахуванням пошуку та активних фільтрів.</p>
+                </div>
+                <div class="d-flex align-items-end justify-content-between mt-4">
+                    <div>
+                        <div class="text-secondary small">Кількість записів</div>
+                        <div class="display-6 fw-bold mb-0" th:text="${#lists.size(products)}">0</div>
+                    </div>
+                    <span class="pill">Склад</span>
+                </div>
+            </aside>
+        </section>
+
+        <section th:if="${#lists.isEmpty(products)}" class="content-card empty-state">
+            Записи відсутні.
+        </section>
+
+        <section th:unless="${#lists.isEmpty(products)}" class="product-grid">
+            <article th:each="product : ${products}" class="content-card product-card">
+                <div class="product-meta">
+                    <span class="soft-badge" th:text="${product.category.name}"></span>
+                    <span class="soft-badge muted-badge" th:text="${product.code}"></span>
+                </div>
+
+                <h2 class="product-title" th:text="${product.name}"></h2>
+                <p class="product-description mb-0" th:text="${product.description ?: 'Опис відсутній.'}"></p>
+
+                <div class="price-mark">
+                    <span>Ціна</span>
+                    <span th:text="${#numbers.formatDecimal(product.price, 1, 'COMMA', 2, 'POINT')}"></span>
+                </div>
+
+                <div class="component-cloud">
+                    <span th:if="${#lists.isEmpty(product.productComponents)}" class="soft-badge muted-badge">Компоненти відсутні</span>
+                    <span th:each="productComponent : ${product.productComponents}" class="soft-badge" th:text="${productComponent.component.name}"></span>
+                </div>
+
+                <div class="card-actions">
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="btn btn-outline-secondary btn-sm">Картка</a>
+                    <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/products/{id}/edit(id=${product.id})}" class="btn btn-outline-primary btn-sm">Редагувати</a>
+                    <form sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:action="@{/products/{id}/delete(id=${product.id})}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Видалити</button>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

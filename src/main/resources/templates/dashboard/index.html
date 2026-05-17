@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout/fragments :: head('Головна')}"></head>
+<body>
+<div class="site-frame">
+    <header th:replace="~{layout/fragments :: header}"></header>
+    <div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+    <main class="page-main container py-4 py-lg-5">
+        <section class="hero-grid">
+            <div class="hero-panel p-4 p-lg-5">
+                <div class="hero-content">
+                    <span class="hero-eyebrow mb-3">Warehouse workspace</span>
+                    <h1 class="hero-title mb-3">Панель обліку складських позицій</h1>
+                    <p class="hero-note mb-4">
+                        Єдиний простір для товарів, категорій, компонентів і ролей доступу.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a th:href="@{/products}" class="btn btn-light">Відкрити товари</a>
+                        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/products/new}" class="btn btn-outline-light">Створити запис</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card hero-side p-4">
+                <div class="section-kicker">Огляд</div>
+                <h2 class="h4 mb-3">Поточний стан системи</h2>
+                <p class="section-copy mb-4">Основні показники та короткий доступ до робочих розділів.</p>
+                <div class="hero-side-metric">
+                    <div class="hero-metric-box">
+                        <div class="text-secondary small mb-1">Товари</div>
+                        <div class="hero-metric-value" th:text="${productCount}">0</div>
+                    </div>
+                    <div class="hero-metric-box">
+                        <div class="text-secondary small mb-1">Категорії</div>
+                        <div class="hero-metric-value" th:text="${categoryCount}">0</div>
+                    </div>
+                    <div class="hero-metric-box">
+                        <div class="text-secondary small mb-1">Компоненти</div>
+                        <div class="hero-metric-value" th:text="${componentCount}">0</div>
+                    </div>
+                    <div class="hero-metric-box" sec:authorize="hasRole('ADMIN')">
+                        <div class="text-secondary small mb-1">Користувачі</div>
+                        <div class="hero-metric-value" th:text="${userCount}">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-ribbon">
+            <article class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Товари</div>
+                        <div class="stat-value" th:text="${productCount}">0</div>
+                    </div>
+                    <div class="stat-shape"></div>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Категорії</div>
+                        <div class="stat-value" th:text="${categoryCount}">0</div>
+                    </div>
+                    <div class="stat-shape"></div>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Компоненти</div>
+                        <div class="stat-value" th:text="${componentCount}">0</div>
+                    </div>
+                    <div class="stat-shape"></div>
+                </div>
+            </article>
+            <article class="stat-card">
+                <div class="card-body d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Користувачі</div>
+                        <div class="stat-value" th:text="${userCount}">0</div>
+                    </div>
+                    <div class="stat-shape"></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="dashboard-mosaic">
+            <div class="stack-panel">
+                <article class="content-card action-panel p-4">
+                    <div class="section-kicker">Дії</div>
+                    <h2 class="h4 mb-3">Робочі переходи</h2>
+                    <div class="action-list">
+                        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/products/new}" class="action-link">
+                            <div>
+                                <strong>Новий товар</strong>
+                                <span>Додавання позиції до каталогу складу</span>
+                            </div>
+                            <span class="pill">Товари</span>
+                        </a>
+                        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/categories/new}" class="action-link">
+                            <div>
+                                <strong>Нова категорія</strong>
+                                <span>Оновлення структури довідника</span>
+                            </div>
+                            <span class="pill">Категорії</span>
+                        </a>
+                        <a sec:authorize="hasAnyRole('ADMIN','MANAGER')" th:href="@{/components/new}" class="action-link">
+                            <div>
+                                <strong>Новий компонент</strong>
+                                <span>Формування повторно використовуваних складових</span>
+                            </div>
+                            <span class="pill">Компоненти</span>
+                        </a>
+                        <a sec:authorize="hasRole('ADMIN')" th:href="@{/users/new}" class="action-link">
+                            <div>
+                                <strong>Новий користувач</strong>
+                                <span>Налаштування ролей доступу</span>
+                            </div>
+                            <span class="pill">Ролі</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <article class="content-card access-panel p-4 p-lg-5">
+                <div class="section-title">
+                    <div>
+                        <div class="section-kicker">Безпека</div>
+                        <h2 class="h3 mb-2">Рівні доступу</h2>
+                        <p class="section-copy mb-0">Права доступу до розділів та дій у системі.</p>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                        <tr>
+                            <th>Роль</th>
+                            <th>Призначення</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td><span class="pill">ADMIN</span></td>
+                            <td>Повний доступ до всіх розділів і керування користувачами.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pill">MANAGER</span></td>
+                            <td>Керування товарами, категоріями, компонентами та розділом імпорту й експорту.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pill">SELLER</span></td>
+                            <td>Перегляд товарів, картки товару, пошук і фільтрація без змін довідників.</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head(${createMode} ? 'Додавання категорії' : 'Редагування категорії')}"></head>
+<body>
+<header th:replace="~{layout/fragments :: header}"></header>
+<div th:replace="~{layout/fragments :: flash-messages}"></div>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0" th:text="${createMode} ? 'Додавання категорії' : 'Редагування категорії'"></h1>
+        <a th:href="@{/categories}" class="btn btn-outline-secondary">Назад</a>
+    </div>
+
+    <section class="content-card p-4">
+        <form th:object="${categoryForm}" th:action="${createMode} ? @{/categories/create} : @{/categories/{id}/update(id=${categoryId})}" method="post" class="row g-4">
+            <div th:if="${#fields.hasGlobalErrors()}" class="col-12 alert alert-danger">
+                <div th:each="error : ${#fields.globalErrors()}" th:text="${error}"></div>
+            </div>
+            <div class="col-12">
+                <label for="name" class="form-label">Назва</label>
+                <input id="name" type="text" th:field="*{name}" class="form-control" th:classappend="${#fields.hasErrors('name')} ? ' is-invalid'">
+                <div class="invalid-feedback" th:errors="*{name}"></div>
+            </div>
+            <div class="col-12">
+                <label for="description" class="form-label">Опис</label>
+                <textarea id="description" th:field="*{description}" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Зберегти</button>
+                <a th:href="@{/categories}" class="btn btn-outline-secondary">Скасувати</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

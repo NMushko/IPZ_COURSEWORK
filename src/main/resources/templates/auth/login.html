@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/fragments :: head('Вхід')}"></head>
+<body>
+<main class="login-wrap">
+    <section class="login-visual">
+        <div class="login-quote">
+            <span class="hero-eyebrow">StockKeeper</span>
+            <h1>Система обліку товарів для складського простору</h1>
+            <p class="hero-note">
+                Вхід до середовища керування товарами, категоріями, компонентами та ролями доступу.
+            </p>
+        </div>
+    </section>
+
+    <section class="page-shell d-flex align-items-center justify-content-center p-4">
+        <div class="login-card">
+            <div class="section-kicker">Авторизація</div>
+            <h2 class="h2 mb-2">Вхід до системи</h2>
+            <p class="section-copy mb-4">Використовується обліковий запис із наданими правами доступу.</p>
+
+            <div th:if="${param.error}" class="alert alert-danger">Невірний логін або пароль.</div>
+            <div th:if="${param.logout}" class="alert alert-success">Сеанс завершено.</div>
+
+            <form th:action="@{/login}" method="post" class="d-grid gap-3">
+                <div>
+                    <label for="username" class="form-label">Логін</label>
+                    <input id="username" name="username" type="text" class="form-control">
+                </div>
+                <div>
+                    <label for="password" class="form-label">Пароль</label>
+                    <input id="password" name="password" type="password" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Увійти</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>
